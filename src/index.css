@@ -1,0 +1,251 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #f7f4ee;
+    color: #1f1b16;
+    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Refined Walnut & Muted-Brass Museum Frame (real material, neutral shadow, zero glow) */
+.museum-frame {
+  position: relative;
+  padding: 12px;
+  background: linear-gradient(155deg, #4b3827 0%, #2f2217 48%, #3c2b1d 100%);
+  border-radius: 6px;
+  box-shadow:
+    0 18px 40px -12px rgba(24, 18, 12, 0.28),
+    0 4px 12px -2px rgba(24, 18, 12, 0.14),
+    inset 0 1px 0 rgba(255, 246, 228, 0.18),
+    inset 0 -2px 4px rgba(14, 10, 6, 0.55);
+}
+
+.museum-frame::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(212, 184, 130, 0.38);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.museum-frame-inner {
+  position: relative;
+  padding: 4px;
+  background: #1b1510;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+  border-radius: 2px;
+}
+
+/* Quiet Archival Museum Plaque (used inside cutscenes & gallery exhibition plates) */
+.brass-plaque {
+  background: #efe9df;
+  border: 1px solid rgba(31, 27, 22, 0.16);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Signature Keyboard Keycap */
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: #efe9df;
+  border: 1px solid rgba(31, 27, 22, 0.14);
+  box-shadow: inset 0 -1px 0 rgba(31, 27, 22, 0.1);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  color: #5e554a;
+}
+
+/* Archival Newspaper Print Sheet */
+.newspaper-sheet {
+  background-color: #fdfbf7;
+  border: 1px solid rgba(31, 27, 22, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* Cutscene Animations (kept strictly for IntroCutscene & RevealCutscene cinema sequences) */
+@keyframes screenShake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  15% { transform: translate(-10px, -6px) rotate(-1.2deg); }
+  30% { transform: translate(11px, 7px) rotate(1.3deg); }
+  45% { transform: translate(-8px, 5px) rotate(-0.9deg); }
+  60% { transform: translate(7px, -5px) rotate(0.8deg); }
+  75% { transform: translate(-4px, 3px) rotate(-0.4deg); }
+}
+
+@keyframes stampSlam {
+  0% { transform: scale(2.4) rotate(-10deg); opacity: 0; }
+  70% { transform: scale(0.96) rotate(-3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-3deg); opacity: 1; }
+}
+
+@keyframes pageEnter {
+  0% { transform: translateY(8px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes sweatDrop {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateY(22px) scale(1.05); opacity: 0; }
+}
+
+@keyframes cameraFlash {
+  0% { opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+@keyframes sirenPulse {
+  0%, 100% { opacity: 0.08; }
+  50% { opacity: 0.42; }
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(460px) rotate(540deg); opacity: 0; }
+}
+
+@keyframes crowdBounce {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes monocleDrop {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  40% { transform: translate(12px, 16px) rotate(35deg); opacity: 1; }
+  100% { transform: translate(22px, 90px) rotate(165deg); opacity: 0; }
+}
+
+@keyframes internRun {
+  0% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(40px) translateY(-8px) rotate(12deg); }
+  50% { transform: translateX(110px) translateY(0px) rotate(8deg); }
+  75% { transform: translateX(200px) translateY(-10px) rotate(14deg); }
+  100% { transform: translateX(340px) translateY(0px) rotate(12deg); opacity: 0; }
+}
+
+@keyframes secretServiceDive {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  35% { transform: translate(-24px, -18px) rotate(-16deg); }
+  100% { transform: translate(-52px, -6px) rotate(-32deg); }
+}
+
+@keyframes dustFloat {
+  0% { transform: translate(0px, 0px); opacity: 0.15; }
+  50% { transform: translate(12px, -18px); opacity: 0.55; }
+  100% { transform: translate(-6px, -36px); opacity: 0.1; }
+}
+
+@keyframes faceTremble {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-1.5px, 1px); }
+  50% { transform: translate(1.5px, -1px); }
+  75% { transform: translate(-1px, -1px); }
+}
+
+@keyframes slowWalkBob {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-7px) rotate(1.5deg); }
+}
+
+@keyframes whistleFloat {
+  0% { transform: translate(0, 0) scale(0.8); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translate(24px, -38px) scale(1.2); opacity: 0; }
+}
+
+@keyframes closeupZoom {
+  0% { transform: scale(0.92); opacity: 0; }
+  18% { transform: scale(1.0); opacity: 1; }
+  100% { transform: scale(1.09); opacity: 1; }
+}
+
+@keyframes cinematicPush {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.07); }
+}
+
+.animate-screen-shake {
+  animation: screenShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-stamp-slam {
+  animation: stampSlam 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-page-enter {
+  animation: pageEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float-bob {
+  animation: floatBob 2.2s ease-in-out infinite;
+}
+
+.animate-sweat-drop {
+  animation: sweatDrop 0.85s ease-in infinite;
+}
+
+.animate-camera-flash {
+  animation: cameraFlash 0.45s ease-out forwards;
+}
+
+.animate-siren-pulse {
+  animation: sirenPulse 0.48s ease-in-out infinite;
+}
+
+.animate-crowd-bounce {
+  animation: crowdBounce 0.55s ease-in-out infinite;
+}
+
+.animate-monocle-drop {
+  animation: monocleDrop 0.8s ease-in forwards;
+}
+
+.animate-intern-run {
+  animation: internRun 1.2s ease-in forwards;
+}
+
+.animate-ss-dive {
+  animation: secretServiceDive 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-dust-float {
+  animation: dustFloat 5.5s ease-in-out infinite;
+}
+
+.animate-face-tremble {
+  animation: faceTremble 0.22s linear infinite;
+}
+
+.animate-slow-walk {
+  animation: slowWalkBob 0.72s ease-in-out infinite;
+}
+
+.animate-whistle-float {
+  animation: whistleFloat 1.5s ease-out infinite;
+}
+
+.animate-closeup-zoom {
+  animation: closeupZoom 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-cinematic-push {
+  animation: cinematicPush 2.4s ease-out forwards;
+}
